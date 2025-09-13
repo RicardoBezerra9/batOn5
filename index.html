@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baterias On – A bateria certa para o seu carro</title>
+    <!-- Ícone da guia -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/battery.svg" />
+    <!-- Folhas de estilo unificadas -->
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/override.css" />
+    <link rel="stylesheet" href="styles/layout-fixes.css" />
+    <!-- Estilos específicos da página podem ser adicionados aqui. Evite aplicar regras
+         globais; utilize as folhas de estilo dedicadas em styles/. -->
+  </head>
+  <body>
+    <!-- Cabeçalho com logotipo e botão de ação principal -->
+    <header class="header">
+      <div class="container header-content">
+        <div class="logo">
+          <!-- Ao clicar no logotipo, volta ao início da página -->
+          <a href="index.html" style="display:inline-block;">
+            <img src="assets/logo_baterias1.webp" alt="Logomarca Baterias" style="height:40px;width:auto" />
+          </a>
+        </div>
+        <!-- Link para a seção de dúvidas e botão de chamada principal
+             São posicionados individualmente para garantir alinhamento perfeito à direita. -->
+        <button class="btn btn-primary header-cta" id="ctaStart" aria-label="Peça agora">Peça agora</button>
+      </div>
+    </header>
+
+    <!-- Hero: proposta de valor -->
+    <section class="hero">
+      <div class="container">
+        <h1>A bateria certa para seu carro</h1>
+        <p class="highlight">Pague somente na entrega</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroOrder" aria-label="Peça agora">Peça agora</button>
+          <button class="btn btn-secondary" id="heroPrices" aria-label="Confira os preços">Confira os preços</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Passo a passo do serviço -->
+    <section class="steps">
+      <div class="container">
+        <h2>Precisando de bateria para o seu carro?</h2>
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-number">1</span>
+            <p>Selecione a cidade e o modelo do veículo</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">2</span>
+            <p>Finalize o pedido. O pagamento será somente na entrega.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">3</span>
+            <p>A Baterias On vai até você com entrega e instalação grátis</p>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="stepsOrder" aria-label="Peça agora">Peça agora</button>
+      </div>
+    </section>
+
+    <!-- Modal de seleção de cidade e veículo -->
+    <div id="selectionModal" class="modal hidden">
+      <div class="modal-content">
+        <button class="modal-close" id="closeSelection" aria-label="Fechar seleção">×</button>
+        <h3>Informe sua cidade</h3>
+        <div class="field-group city-group">
+          <input type="text" id="cityInput" placeholder="Buscar cidades" list="cityList" />
+          <datalist id="cityList"></datalist>
+          <button type="button" class="btn btn-primary btn-icon" id="useLocation" title="Usar minha localização">
+            <img src="assets/icons/pin.svg" alt="Localização" />
+          </button>
+        </div>
+        <h3>Informe seu veículo</h3>
+        <div class="field-group">
+          <input type="text" id="vehicleInput" placeholder="Marca, modelo, ano e versão" list="vehicleList" autocomplete="off" />
+          <datalist id="vehicleList"></datalist>
+        </div>
+        <button class="btn btn-primary" id="selectVehicle" aria-label="Selecionar veículo">Selecionar</button>
+      </div>
+    </div>
+
+    <!-- Seção de cartão de bateria e formulário de pedido -->
+    <section id="orderSection" class="order-section hidden">
+      <div class="container">
+        <div class="order-container">
+          <div id="batteryCard" class="battery-card"></div>
+          <div class="order-form-panel">
+            <div class="progress">
+              <div class="progress-step" data-step="1">
+                <span class="circle">1</span>
+                <span class="label">Seus dados</span>
+              </div>
+              <div class="progress-step" data-step="2">
+                <span class="circle">2</span>
+                <span class="label">Endereço de entrega</span>
+              </div>
+              <div class="progress-step" data-step="3">
+                <span class="circle">3</span>
+                <span class="label">Pagamento</span>
+              </div>
+            </div>
+            <form id="orderForm">
+              <div class="form-step" data-step="1">
+                <h3>Peça agora. Entrega e instalação grátis!</h3>
+                <div class="field-group">
+                  <label>
+                    <input type="radio" name="deliveryTime" value="45min" checked />
+                    Receber em até 45 minutos
+                  </label>
+                  <label>
+                    <input type="radio" name="deliveryTime" value="agendar" />
+                    Agendar entrega
+                  </label>
+                </div>
+                <div id="scheduleFields" class="hidden">
+                  <div class="field-group">
+                    <label for="scheduleDate">Data:</label>
+                    <input type="date" id="scheduleDate" />
+                  </div>
+                  <div class="field-group">
+                    <label for="scheduleTime">Horário:</label>
+                    <input type="time" id="scheduleTime" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <input type="text" id="name" placeholder="Nome *" required />
+                </div>
+                <div class="field-group">
+                  <input type="tel" id="phone" placeholder="Telefone *" required />
+                </div>
+                <div class="field-group">
+                  <input type="email" id="email" placeholder="Email *" required />
+                </div>
+                <button type="button" class="btn btn-primary" id="toStep2" aria-label="Avançar para endereço">Preencher endereço</button>
+              </div>
+              <div class="form-step" data-step="2">
+                <h3>Receba em até 45&nbsp;minutos.</h3>
+                <div class="field-group">
+                  <input type="text" id="address" placeholder="Endereço, Rua ou Estabelecimento *" required />
+                </div>
+                <div class="field-group">
+                  <input type="text" id="number" placeholder="Número *" required />
+                </div>
+                <div class="field-group">
+                  <input type="text" id="neighborhood" placeholder="Bairro *" required />
+                </div>
+                <button type="button" class="btn btn-secondary" id="backTo1" aria-label="Voltar">Voltar</button>
+                <button type="button" class="btn btn-primary" id="toStep3" aria-label="Avançar para pagamento">Preencher pagamento</button>
+              </div>
+              <div class="form-step" data-step="3">
+                <h3>Como você deseja pagar?</h3>
+                <div class="field-group">
+                  <label>
+                    <input type="radio" name="paymentMethod" value="dinheiro" checked /> Dinheiro
+                  </label>
+                  <label>
+                    <input type="radio" name="paymentMethod" value="cartao" /> Cartão
+                  </label>
+                  <label>
+                    <input type="radio" name="paymentMethod" value="pix" /> Pix
+                  </label>
+                </div>
+                <div class="field-group">
+                  <textarea id="obs" placeholder="Observações (opcional)" rows="3"></textarea>
+                </div>
+                <button type="button" class="btn btn-secondary" id="backTo2" aria-label="Voltar">Voltar</button>
+                <button type="submit" class="btn btn-primary" id="finalizeOrder" aria-label="Finalizar pedido">Finalizar pedido</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de perguntas frequentes (FAQ) -->
+    <section id="faq" class="faq">
+      <div class="container">
+        <h2>Dúvidas frequentes</h2>
+        <details>
+          <summary>Quais formas de pagamento são aceitas?</summary>
+          <p>Você pode pagar em dinheiro, cartão ou Pix no momento da entrega.</p>
+        </details>
+        <details>
+          <summary>Qual o prazo de entrega?</summary>
+          <p>Após confirmar o pedido, entregamos e instalamos em até 45 minutos na sua localização.</p>
+        </details>
+        <details>
+          <summary>É necessário pagar antecipado?</summary>
+          <p>Não! O pagamento é somente na entrega.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Botão flutuante para acesso ao painel administrativo -->
+    <button class="btn-painel" onclick="window.location.href='login.html'">Painel</button>
+
+    <!-- Script principal compilado a partir de TypeScript -->
+    <script type="module" src="scripts/index.js"></script>
+  </body>
+</html>
